@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kartu TKP: Pelayanan Publik dan Sosial Budaya</title>
+<meta name="claude:search" content="Game kartu interaktif untuk latihan soal TKP (Tes Karakteristik Pribadi) CPNS. Pilih salah satu dari lima kartu jawaban, skor semua kartu terbuka beserta alasannya, dan ada bank pembahasan. Cocok untuk live class, mirip kuis kartu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--ink:#17203a;--card:#fffdf8;--line:#d8d0bd;--acc:#17203a;--gold:#e7a418;--ok:#1f8a5b;--mid:#b37a00;--bad:#b4442f;--mut:#5b6279;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10162a;--ink:#f0ecdf;--card:#1a2240;--line:#34406a;--acc:#e7a418;--gold:#e7a418;--ok:#4fd197;--mid:#e7b64d;--bad:#ff8a73;--mut:#a3abc7;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+main{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{font-weight:800;font-size:1.05rem}.pill{border:2px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;margin-bottom:10px}
+.hero p{color:var(--mut);max-width:56ch}
+.decks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:26px 0}
+.deck{position:relative;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 20px;box-shadow:6px 6px 0 var(--ink);transition:transform .15s}
+.deck:hover{transform:translate(-2px,-2px)}
+.deck h2{font-size:1.5rem;margin-bottom:6px}.deck span{color:var(--mut)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 20px;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:20px;margin-bottom:18px}
+.q small{color:var(--mut);font-weight:600}.q p{margin:8px 0 0;font-size:1.08rem}
+.opts{display:grid;gap:12px}
+.opt{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px 14px 54px;min-height:64px;transition:transform .15s,border-color .15s}
+.opt .l{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
+.opt:not([disabled]):hover{border-color:var(--ink);transform:translateY(-2px)}
+.opt[disabled]{cursor:default}
+.opt .sc{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.95rem}
+.opt .sc b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem;margin-right:6px}
+.rev .opt .sc{display:block;animation:flip .35s}
+@keyframes flip{from{opacity:0;transform:rotateX(70deg)}to{opacity:1;transform:none}}
+.s5{border-color:var(--ok)!important}.s5 .sc b{color:var(--ok)}.s4 .sc b,.s3 .sc b{color:var(--mid)}.s2 .sc b,.s1 .sc b{color:var(--bad)}
+.rev .pick{box-shadow:0 0 0 4px var(--gold)}
+.badge{display:inline-block;margin-left:6px;font-size:.8rem;font-weight:700;background:var(--gold);color:#17203a;border-radius:6px;padding:1px 8px}
+.fb{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fb .msg{flex:1;min-width:200px;font-weight:600}
+.rv{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.rv h3{font-size:1.1rem;margin-bottom:6px}.rv ol{margin:8px 0 0;padding-left:0;list-style:none}.rv li{padding:6px 0;border-top:1px solid var(--line)}
+.rv li b{display:inline-block;min-width:1.6em}
+.big{font-size:4rem;font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D={
+pp:{n:"Pelayanan Publik",qs:[
+{t:"Anda bekerja di salah satu pelayanan publik di Kota Tangerang. Hari ini ada seseorang yang menerobos antrean dengan alasan terburu-buru karena akan melakukan perjalanan dinas ke luar kota. Yang Anda lakukan adalah …",i:"Pelayanan dan peraturan yang berlaku",o:[
+["Tetap memintanya antre sesuai nomor urut karena sudah menjadi ketentuan",5,"Menjunjung tinggi aturan sebelum melayani pelanggan."],
+["Memintanya mencari antrean yang mau bertukar posisi dengannya",4,"Mencari alternatif solusi, tetapi menyerahkan keputusan ke pihak lain."],
+["Menolak nomor antrean tersebut karena telah melanggar peraturan",2,"Besar kemungkinan ada pihak yang dirugikan oleh tindakan ini."],
+["Melaporkan hal tersebut ke atasan",1,"Terlalu bergantung pada atasan untuk hal yang bisa ditangani sendiri."],
+["Memintanya ke pelayanan lain",3,"Memberi jalan lain, tetapi aturan antrean belum ditegakkan."]]},
+{t:"Anda petugas Dinas Kependudukan dan Catatan Sipil. Saat melayani warga yang mengurus Akta Kelahiran, Anda menemukan data di akta tidak sesuai dengan dokumen pendukung yang dibawa warga. Hal yang tepat dilakukan adalah …",i:"Pelayanan publik",o:[
+["Menjelaskan bahwa data tidak sesuai dan memintanya membawa dokumen yang benar",4,"Jujur dan transparan, tetapi belum menyelesaikan masalah warga."],
+["Mengubah data di sistem sesuai dokumen pendukung",1,"Petugas tidak berwenang mengubah data tanpa verifikasi lengkap dan bukti sah."],
+["Menunda pengurusan dan meminta warga kembali setelah data di sistem diperbaiki",3,"Membuang waktu warga dan menghambat pelayanan."],
+["Menjelaskan ketidaksesuaian, memberi panduan mendapatkan dokumen yang benar, dan membantu prosesnya",5,"Menunjukkan kepedulian, profesionalisme, dan kemampuan menyelesaikan masalah."],
+["Mengatakan warga tidak bisa mendapat akta baru karena datanya tidak sesuai",2,"Terlalu ekstrem dan tidak membantu. Yang dicari adalah solusi."]]},
+{t:"Di sebuah kantor imigrasi, pegawai bagian dokumen dan bagian informasi sering miskomunikasi soal persyaratan dokumen sehingga frustrasi. Langkah pertama yang diambil manajer adalah …",i:"Pelayanan publik",o:[
+["Mengadakan lokakarya untuk memperkuat kerja sama dan komunikasi antarbagian",3,"Bagus untuk kerja sama, tetapi tidak langsung menghilangkan kebingungan soal persyaratan."],
+["Memakai platform kolaborasi online untuk berbagi informasi secara real-time",4,"Informasi terbaru mudah diakses, tetapi belum memberi panduan yang seragam."],
+["Membuat flowchart alur persyaratan dokumen dan memajangnya di setiap bagian",5,"Panduan visual yang mudah dipahami semua pegawai dan langsung mengurangi kebingungan."],
+["Menyediakan sesi konsultasi mingguan dengan manajer",2,"Memberi dukungan, tetapi akar masalah komunikasi belum tertangani."],
+["Merotasi tugas sementara antara bagian dokumen dan informasi",1,"Menumbuhkan empati, tetapi kurang praktis untuk jangka panjang."]]},
+{t:"Anda staf kesehatan di sebuah rumah sakit besar di Jakarta. Hari ini Anda melihat pasien sakit keras dan sekarat berada di antrean paling belakang. Sebagai pegawai administratif, Anda …",i:"Prioritas dalam pelayanan publik",o:[
+["Membiarkannya dan melayaninya sesuai nomor urut antrean",2,"Tidak mengenali prioritas pasien yang butuh pertolongan segera."],
+["Segera meminta keluarganya maju dan menggeser antrean",5,"Mengutamakan pelayanan terbaik untuk menyelamatkan nyawa."],
+["Menjelaskan kepada pasien lain bahwa ada pasien yang harus didahulukan karena sekarat",4,"Mencegah kecemburuan, tetapi pasien sekarat belum langsung dilayani."],
+["Memberikan penanganan seadanya terlebih dahulu",1,"Terlihat tidak profesional dan tidak sesuai prosedur."],
+["Segera mengambil tindakan medis sesuai kemampuan saya",3,"Tindakan medis tidak boleh sembarangan tanpa prosedur, apalagi Anda pegawai administratif."]]},
+{t:"Bagaimana sikap Anda ketika melihat pegawai instansi kesehatan memberi pelayanan istimewa kepada kerabat, sedangkan orang awam lainnya hanya dilayani seadanya?",i:"Keadilan dalam pelayanan publik",o:[
+["Emosi karena merasa sangat tidak adil bagi saya",4,"Manusiawi, tetapi emosi saja tidak memperbaiki keadaan."],
+["Menggiring opini bahwa pelayanan yang diberikan sangat tidak adil",3,"Tidak perlu menggiring opini, masyarakat akan merasakannya sendiri."],
+["Menerima karena saya tidak punya privilege apa-apa",2,"Privilege seharusnya bukan hal yang diutamakan dalam pelayanan."],
+["Menuntut keadilan dengan protes kepada instansi agar memperbaiki pelayanannya secara adil",5,"Berani menyuarakan agar instansi mengevaluasi kinerjanya demi masyarakat luas."],
+["Menerima begitu saja apa yang sudah terjadi",1,"Pasrah dan membiarkan ketidakadilan terus terjadi."]]}
+]},
+sb:{n:"Sosial Budaya",qs:[
+{t:"Anda tinggal di kompleks perumahan dengan taman umum yang sering dipakai untuk berbagai kegiatan. Anda ingin mengadakan acara keluarga besar di taman itu, tetapi di hari yang sama sudah ada kegiatan komunitas. Langkah pertama Anda adalah …",i:"Sosial budaya, hidup bermasyarakat",o:[
+["Mengajukan permintaan resmi agar panitia komunitas mengubah waktu atau lokasi kegiatan mereka",1,"Tidak adil jika kegiatan sudah direncanakan jauh hari dan melibatkan banyak orang."],
+["Berkoordinasi dengan panitia untuk melihat apakah kedua acara bisa berjalan dengan pengaturan waktu berbeda",5,"Kedua kegiatan bisa berjalan tanpa saling mengganggu dan konflik diminimalkan."],
+["Menyewa tempat lain di dekat kompleks",3,"Solusi sendiri, tetapi butuh biaya dan waktu tambahan."],
+["Menemui panitia dan menawarkan bantuan sebagai tanda kerja sama",2,"Ramah, tetapi bentrokan jadwal belum terselesaikan."],
+["Mengumumkan kepada keluarga bahwa acara ditunda sampai hari berikutnya",4,"Menghindari bentrok, tetapi butuh fleksibilitas keluarga yang mungkin sudah punya rencana."]]},
+{t:"Kamu sedang berada di sebuah pesta dan melihat temanmu mabuk dan berperilaku tidak sopan kepada orang lain. Sikap yang tepat adalah …",i:"Sosial budaya, kepedulian pada teman",o:[
+["Menemani temanmu dan membantunya pulang ke rumah",5,"Peduli dan bertanggung jawab, mencegah bahaya atau masalah yang lebih besar."],
+["Mengabaikannya dan tidak ikut campur",1,"Tidak peduli dan tidak bertanggung jawab."],
+["Mencoba menenangkannya dan mengajaknya berbicara",4,"Baik untuk memahami situasi, tetapi jika ia tidak bisa diajak bicara, mengantarnya pulang lebih tepat."],
+["Mengkritik perilakunya dan memintanya berhenti minum",2,"Mengkritik orang yang sedang mabuk tidak menyelesaikan masalah."],
+["Meninggalkan pesta karena tidak nyaman",3,"Tidak menyelesaikan masalah. Temanmu justru butuh bantuan."]]},
+{t:"Kamu sedang berlibur di daerah pegunungan dan ingin mendaki. Kamu melihat sekelompok pendaki lain membuang sampah sembarangan di jalur pendakian. Sikap yang tepat adalah …",i:"Sosial budaya, kepedulian lingkungan",o:[
+["Mengabaikan mereka dan fokus pada pendakianmu",2,"Tidak peduli terhadap lingkungan dan tidak membantu."],
+["Menghampiri mereka dan menegur dengan sopan agar tidak membuang sampah sembarangan",5,"Peduli sekaligus santun. Langsung mengingatkan pelakunya."],
+["Mengambil sampah mereka dan membuangnya ke tempat sampah",3,"Membantu menjaga kebersihan, tetapi perilaku mereka tidak berubah."],
+["Melaporkan mereka kepada petugas jaga gunung",4,"Solusi yang baik, tetapi lebih baik didahului teguran langsung."],
+["Memotret mereka dan menyebarkannya di media sosial",1,"Mempermalukan orang lain di publik, tidak etis dan tidak konstruktif."]]},
+{t:"Saat mendaki Gunung Rinjani bersama temanmu, ada sesajen di beberapa titik. Temanmu menendang dan membuang sesajen karena kesal dan berkata hal itu dilarang dalam Islam. Sikapmu adalah …",i:"Sosial budaya, saling menghargai keyakinan",o:[
+["Menyetujui perbuatannya karena memang dilarang agama",2,"Intoleran dan ikut melecehkan keyakinan orang lain."],
+["Memarahinya di depan umum karena tidak menghargai kebiasaan yang sudah dibangun",4,"Peduli, tetapi memarahi di depan umum bisa memicu masalah yang lebih panjang."],
+["Melarang dan memberi peringatan karena sesajen bisa saja dibuat penganut agama lain untuk leluhur mereka",5,"Menjaga sikap dan menghormati milik orang lain, terutama di tempat dengan beragam keyakinan."],
+["Melaporkannya kepada ketua adat yang menaungi gunung",3,"Memberi efek jera, tetapi belum langsung menghentikan perbuatannya."],
+["Mendukungnya terus membuang sesajen karena menyalahi perintah agama",1,"Mendukung tindakan yang tidak menghargai keyakinan orang lain."]]},
+{t:"Saat berkumpul dengan saudara, seseorang berpolitik dan menyebut pemimpin selain yang beragama Islam jangan sampai dipilih. Terjadi perdebatan karena ada saudara yang beragama Kristen dan Hindu. Sikapmu adalah …",i:"Sosial budaya, menghargai perbedaan agama dan politik",o:[
+["Meminta mereka berhenti berdebat karena setiap orang punya hak untuk percaya dan memilih",5,"Menyadarkan bahwa setiap orang punya pilihan masing-masing tanpa menyinggung orang lain."],
+["Meminta saudara tadi tidak menyinggung perasaan orang yang berbeda keyakinan dan pandangan politik",3,"Menghentikan sumber perdebatan, tetapi pihak lain juga perlu diminta berhenti."],
+["Meluruskan bahwa pendapatnya hanya berlaku untuk agamanya saja",4,"Memberi pemahaman, tetapi bisa memperpanjang debat."],
+["Memanaskan suasana dan memihak saudara yang seiman",1,"Membesar-besarkan masalah dan tidak menghargai keyakinan masing-masing."],
+["Tidak peduli dengan perdebatan itu",2,"Egois dan tidak peduli keadaan sekitar."]]}
+]}};
+const app=document.getElementById('app'),L='ABCDE';
+let S={cat:null,i:0,score:0,ans:[],ord:null,done:false};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function hdr(){return `<div class="top"><div class="brand disp">Kartu TKP</div><div class="pill" aria-live="polite">${S.cat?'Skor '+S.score:'Siap main'}</div></div>`}
+function home(){S={cat:null,i:0,score:0,ans:[],ord:null,done:false};
+app.innerHTML=hdr()+`<section class="hero"><h1>Pilih kartu yang paling tepat.</h1><p>Setiap soal punya lima kartu jawaban dengan skor 1 sampai 5. Pilih satu, lalu semua kartu terbuka lengkap dengan alasannya. Pembahasan bisa dibuka lagi kapan saja.</p></section>
+<div class="decks">${Object.keys(D).map(k=>`<button class="deck" onclick="start('${k}')"><h2 class="disp">${D[k].n}</h2><span>${D[k].qs.length} soal, skor maksimal ${D[k].qs.length*5}</span></button>`).join('')}</div>
+<button class="btn alt" onclick="bank('pp')">Buka bank pembahasan</button>`}
+function start(k){S={cat:k,i:0,score:0,ans:[],ord:null,done:false};show()}
+function show(){const qs=D[S.cat].qs,q=qs[S.i];S.ord=sh([0,1,2,3,4]);S.done=false;
+app.innerHTML=hdr()+`<div class="bar"><i style="width:${S.i/qs.length*100}%"></i></div><div class="q"><small>${D[S.cat].n}, soal ${S.i+1} dari ${qs.length}</small><p>${q.t}</p></div>
+<div class="opts" id="opts">${S.ord.map((o,n)=>`<button class="opt s${q.o[o][1]}" onclick="pick(${n})"><span class="l">${L[n]}</span>${q.o[o][0]}<div class="sc"><b>${q.o[o][1]} poin</b>${q.o[o][2]}</div></button>`).join('')}</div><div id="fb"></div>`}
+function pick(n){if(S.done)return;S.done=true;const qs=D[S.cat].qs,q=qs[S.i],o=S.ord[n],p=q.o[o][1];S.score+=p;S.ans.push(p);
+const el=document.getElementById('opts');el.classList.add('rev');
+[...el.children].forEach((b,k)=>{b.disabled=true;if(k===n)b.classList.add('pick','x');if(q.o[S.ord[k]][1]===5)b.querySelector('.l').insertAdjacentHTML('afterend','')});
+el.children[n].insertAdjacentHTML('beforeend','<span class="badge">Pilihanmu</span>');
+const last=S.i===qs.length-1;
+document.getElementById('fb').innerHTML=`<div class="fb"><div class="msg">${p===5?'Tepat sekali! ':p>=4?'Hampir, kartu terbaik bernilai 5. ':'Cek lagi alasannya. '}Kamu dapat ${p} poin. <span style="color:var(--mut);font-weight:400">Indikator: ${q.i}.</span></div><button class="btn" onclick="${last?'finish()':'S.i++;show()'}">${last?'Lihat hasil':'Soal berikutnya'}</button></div>`;
+document.getElementById('fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function finish(){const qs=D[S.cat].qs,mx=qs.length*5;
+app.innerHTML=hdr()+`<div class="q" style="text-align:center"><small>${D[S.cat].n}</small><div class="big disp">${S.score}<span style="font-size:1.6rem;color:var(--mut)"> / ${mx}</span></div><p>${S.score>=mx*.9?'Luar biasa, pola jawabanmu sudah tajam.':S.score>=mx*.7?'Bagus. Baca pembahasan untuk menaikkan skormu.':'Tidak apa-apa. Pembahasan di bawah akan membantu.'}</p>
+<div class="fb" style="justify-content:center"><button class="btn" onclick="start('${S.cat}')">Main lagi</button><button class="btn alt" onclick="home()">Menu utama</button></div></div>
+<h2 class="disp" style="margin:22px 0 12px">Pembahasan</h2>`+review(S.cat,true)}
+function review(k,mine){return D[k].qs.map((q,n)=>`<div class="rv"><h3>Soal ${n+1}. ${q.i}</h3><div style="color:var(--mut)">${q.t}</div>${mine&&S.ans[n]!=null?`<div style="margin-top:6px"><b>Poinmu: ${S.ans[n]}</b></div>`:''}<ol>${q.o.map(x=>x).sort((a,b)=>b[1]-a[1]).map(x=>`<li><b>${x[1]}</b> ${x[0]}<div style="color:var(--mut);font-size:.95rem">${x[2]}</div></li>`).join('')}</ol></div>`).join('')}
+function bank(k){app.innerHTML=hdr()+`<div class="tabs">${Object.keys(D).map(c=>`<button class="btn ${c===k?'':'alt'}" onclick="bank('${c}')">${D[c].n}</button>`).join('')}<button class="btn alt" onclick="home()">Menu utama</button></div><h2 class="disp" style="margin-bottom:12px">Bank pembahasan: ${D[k].n}</h2>`+review(k,false)}
+home();
+</script>
+</body>
+</html>
